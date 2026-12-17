@@ -19,3 +19,10 @@ __pycache__/
 # OS 임시파일
 .DS_Store
 Thumbs.db
+
+# 로컬 가상환경·생체정보에서 파생된 산출물
+.venv/
+registered_users/
+multimodal_output/
+exported_palm_dataset_test1/
+DB_Vein_frangi_final_nosupport_patched_minfix/

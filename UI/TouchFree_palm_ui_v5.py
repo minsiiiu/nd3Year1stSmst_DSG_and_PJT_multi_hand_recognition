@@ -28,6 +28,7 @@ from torchvision.models import ResNet18_Weights
 
 import gradio as gr
 
+from config import configured_path
 from palm_preprocessing import process_rgb_to_overlay
 
 # ============================================================
@@ -39,41 +40,41 @@ BASE_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = BASE_DIR.parent
 LEGACY_ROOT = Path.home() / "Desktop" / "ui_last_final"
 
-def first_existing(*candidates):
-    """후보 중 실제로 존재하는 첫 경로를 반환. 없으면 첫 후보를 반환."""
-    paths = [Path(p) for p in candidates]
-    for path in paths:
-        if path.exists():
-            return path
-    return paths[0]
-
-MODEL_PATH = first_existing(
+MODEL_PATH = configured_path(
+    "TOUCHFREE_MODEL_PATH",
     BASE_DIR / "best_open_elasticface.pth",
     PROJECT_ROOT / "best_open_elasticface.pth",
+    PROJECT_ROOT / "models" / "best_open_elasticface.pth",
     LEGACY_ROOT / "UI" / "best_open_elasticface.pth",
 )
 
-RGB_MODEL_PATH = first_existing(
+RGB_MODEL_PATH = configured_path(
+    "TOUCHFREE_RGB_MODEL_PATH",
     BASE_DIR / "openset_model_seed3.pt",
     PROJECT_ROOT / "openset_model_seed3.pt",
     LEGACY_ROOT / "UI" / "openset_model_seed3.pt",
 )
 
-RGB_DATASET_DIR = first_existing(
+RGB_DATASET_DIR = configured_path(
+    "TOUCHFREE_RGB_DIR",
     PROJECT_ROOT / "exported_palm_dataset_test1" / "overlay_rgb",
     BASE_DIR / "exported_palm_dataset_test1" / "overlay_rgb",
+    PROJECT_ROOT / "data" / "overlay_rgb",
     LEGACY_ROOT / "exported_palm_dataset_test1" / "overlay_rgb",
 )
 
-RGB_PREPROC_DIR = first_existing(
+RGB_PREPROC_DIR = configured_path(
+    "TOUCHFREE_RGB_PREPROC_DIR",
     PROJECT_ROOT / "exported_palm_dataset_test1" / "preproc_gray",
     BASE_DIR / "exported_palm_dataset_test1" / "preproc_gray",
     LEGACY_ROOT / "exported_palm_dataset_test1" / "preproc_gray",
 )
 
-NIR_DATASET_DIR = first_existing(
+NIR_DATASET_DIR = configured_path(
+    "TOUCHFREE_NIR_DIR",
     PROJECT_ROOT / "DB_Vein_frangi_final_nosupport_patched_minfix" / "final",
     BASE_DIR / "DB_Vein_frangi_final_nosupport_patched_minfix" / "final",
+    PROJECT_ROOT / "data" / "nir_frangi_final",
     LEGACY_ROOT / "DB_Vein_frangi_final_nosupport_patched_minfix" / "final",
 )
 
@@ -174,7 +175,7 @@ if not RGB_MODEL_PATH.exists():
     raise FileNotFoundError(
         "RGB 모델 파일을 찾을 수 없습니다.\n"
         f"확인 경로: {RGB_MODEL_PATH}\n"
-        "openset_model_seed3.pt를 TouchFree_palm_ui_v5.py와 같은 UI 폴더에 넣으세요."
+        "TOUCHFREE_RGB_MODEL_PATH를 지정하거나 openset_model_seed3.pt를 UI 폴더에 넣으세요."
     )
 
 print("RGB 모델 로딩 중...")

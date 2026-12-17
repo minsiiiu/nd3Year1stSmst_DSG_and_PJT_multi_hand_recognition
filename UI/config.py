@@ -3,6 +3,17 @@
 # 경로 설정 파일 - 팀원은 이 파일만 수정하면 됩니다
 # ============================================================
 import os
+from pathlib import Path
+
+
+def configured_path(variable, *candidates):
+    """Prefer the explicit override even when its target is missing."""
+    override = os.environ.get(variable)
+    if override:
+        return Path(override).expanduser()
+    paths = tuple(Path(candidate) for candidate in candidates)
+    return next((path for path in paths if path.exists()), paths[0])
+
 
 # ── 모델 파일 경로 ──────────────────────────────────────────
 # 학습 완료된 멀티모달 모델 (.pth 파일)

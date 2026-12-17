@@ -17,7 +17,7 @@ from mediapipe.tasks.python import vision
 # ── MediaPipe Hand Landmarker 초기화 ──
 import urllib.request
 MODEL_URL  = "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task"
-MODEL_PATH = Path("hand_landmarker.task").resolve()
+MODEL_PATH = Path(__file__).resolve().with_name("hand_landmarker.task")
 
 def init_detector():
     if not MODEL_PATH.exists():
